@@ -1,0 +1,17 @@
+{
+  "name": "Amar OT — হাজিরা ও বেতনের হিসাব",
+  "short_name": "Amar OT",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#123b78",
+  "description": "অফলাইন হাজিরা, ছুটি, OT ও বেতনের ব্যক্তিগত হিসাব",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

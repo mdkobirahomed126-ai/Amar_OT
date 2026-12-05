@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b78">
+<meta name="description" content="Amar OT — হাজিরা, ছুটি, ওভারটাইম ও বেতনের ব্যক্তিগত হিসাব">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Amar OT — আপনার হাজিরা ও বেতনের হিসাব</title>
+<style>
+#splash{position:fixed;inset:0;z-index:9999;background:linear-gradient(145deg,#0b2450,#1459b4 65%,#eef5ff);display:grid;place-items:center;color:#fff;transition:opacity .45s ease,visibility .45s ease}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-inner{text-align:center;padding:28px;animation:splashIn .7s ease both}
+.splash-logo{width:116px;height:116px;filter:drop-shadow(0 12px 24px #061b3c88);animation:logoPulse 1.8s ease-in-out infinite}
+.splash-name{font-size:38px;font-weight:950;letter-spacing:-1.5px;margin-top:12px}
+.splash-name span{color:#9ce1ff}.splash-tag{font-size:13px;opacity:.9;margin-top:5px;letter-spacing:.3px}
+.splash-loader{height:4px;width:116px;background:#ffffff44;border-radius:9px;margin:24px auto 0;overflow:hidden}
+.splash-loader i{display:block;height:100%;width:45%;background:#9ce1ff;border-radius:9px;animation:loadMove 1.2s ease-in-out infinite alternate}
+@keyframes splashIn{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes logoPulse{50%{transform:scale(1.055)}}
+@keyframes loadMove{to{transform:translateX(125%)}} 
+:root{--navy:#123b78;--blue:#1769d2;--pale:#eaf2ff;--ink:#172033;--muted:#667085;--line:#e3e8f0;--bg:#f4f7fb;--white:#fff;--green:#16834a;--red:#c43d4d;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali","Hind Siliguri",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:1100px;margin:auto;padding:14px 14px 90px}.top{background:linear-gradient(115deg,#102f62,#1769d2);color:#fff;border-radius:24px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 28px #123b7822}.logo{width:58px;height:58px;flex:none}.brand{font-size:29px;font-weight:900;letter-spacing:-1px}.brand .ot{color:#9ce1ff}.tag{font-size:12px;opacity:.9}.topright{margin-left:auto;display:flex;gap:8px;align-items:center}.topright select{max-width:112px}.topright button,.topright select{background:#ffffff20;color:white;border:1px solid #ffffff55;border-radius:12px;padding:9px}.topright option{color:#172033}.hero{margin:14px 0;background:linear-gradient(120deg,#fff,#eaf2ff);border:1px solid #dce8fb;border-radius:22px;padding:18px}.hello{font-size:21px;font-weight:800}.sub{color:var(--muted);font-size:13px;margin-top:4px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}.stat .k{font-size:12px;color:var(--muted)}.stat .v{font-size:21px;font-weight:850;margin-top:5px;overflow-wrap:anywhere}.stat small{color:var(--muted)}.progress{height:10px;background:#e7ebf2;border-radius:30px;overflow:hidden;margin-top:8px}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#1769d2,#20a3e5);width:0%}.nav{display:flex;gap:7px;overflow:auto;padding:7px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5}.nav button{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 13px;white-space:nowrap;color:#334155;font-weight:700}.nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}.panel{display:none}.panel.active{display:block}.section-title{font-size:20px;font-weight:850;margin:8px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:15px;box-shadow:0 4px 16px #0b1f3a08}.card h3{font-size:16px;margin:0 0 12px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:#475467;font-weight:700}.field input,.field select,.field textarea,.topright select{width:100%;padding:11px 12px;border:1px solid #d7deea;border-radius:11px;background:#fff;color:#172033;min-width:0}.field textarea{min-height:74px;resize:vertical}.btn{padding:11px 15px;border-radius:12px;background:var(--blue);color:#fff;font-weight:750}.btn.secondary{background:#edf3fc;color:#17447f;border:1px solid #d7e5fa}.btn.danger{background:#fff0f1;color:#b42332;border:1px solid #ffd2d6}.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.muted{color:var(--muted);font-size:13px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#526078;background:#f8faff}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#edf3fc;color:#17447f;font-size:11px;font-weight:750}.pill.good{background:#e8f7ee;color:#167344}.pill.bad{background:#fff0f1;color:#b42332}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dayhead,.day{padding:8px 2px;text-align:center;font-size:12px}.dayhead{color:var(--muted);font-weight:800}.day{background:#fff;border:1px solid var(--line);border-radius:9px;min-height:54px;cursor:pointer}.day.mutedday{opacity:.35}.day.today{border:2px solid var(--blue)}.day .num{font-weight:850}.day .mark{font-size:10px;color:var(--blue);display:block;overflow:hidden}.day.off{background:#fff4e7}.day.present{background:#e9f8ef}.day.absent{background:#fff0f1}.switchrow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);gap:12px}.switch{appearance:none;width:44px;height:25px;background:#cbd5e1;border-radius:30px;position:relative;cursor:pointer;flex:none}.switch:checked{background:var(--blue)}.switch:before{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:white;top:3px;left:3px;transition:.18s}.switch:checked:before{left:22px}.empty{padding:20px;text-align:center;color:var(--muted)}.aboutbox{text-align:center}.aboutphoto{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid #e5efff;background:#edf3fc}.aboutplaceholder{width:132px;height:132px;border-radius:50%;margin:auto;background:#eaf2ff;display:grid;place-items:center;color:#1769d2;font-size:42px;border:5px solid #d9e8ff}.footer{text-align:center;color:#7b8798;font-size:12px;padding:24px 0}.notice{background:#eff6ff;border:1px solid #d8e8ff;color:#17447f;padding:12px;border-radius:12px;font-size:13px}.hidden{display:none!important}.monthline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.monthline button{background:#edf3fc;color:#17447f;border-radius:10px;padding:8px 12px}.small{font-size:11px;color:var(--muted)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.top{padding:14px}.brand{font-size:25px}.topright{flex-direction:column;align-items:stretch}.topright select{max-width:105px}.app{padding:10px 10px 90px}.stat .v{font-size:19px}}
+@media print{.nav,.topright,.btnrow,button,.footer{display:none!important}body{background:#fff}.app{max-width:none;padding:0}.panel{display:block!important}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="splash" aria-label="Amar OT চালু হচ্ছে">
+  <div class="splash-inner">
+    <svg class="splash-logo" viewBox="0 0 100 100" role="img" aria-label="Amar OT logo"><circle cx="50" cy="50" r="43" fill="none" stroke="#fff" stroke-width="8"/><path d="M50 18v8M50 74v8M18 50h8M74 50h8" stroke="#9ce1ff" stroke-width="5" stroke-linecap="round"/><path d="M50 50L72 34" stroke="#9ce1ff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="7" fill="#fff"/><path d="M16 77Q50 98 84 77" fill="none" stroke="#54c4ff" stroke-width="7" stroke-linecap="round"/></svg>
+    <div class="splash-name">Amar <span>OT</span></div>
+    <div class="splash-tag">কাজের হিসাব সহজ, প্রতিদিনের সঙ্গী</div>
+    <div class="splash-loader"><i></i></div>
+  </div>
+</div>
+<div class="app">
+<header class="top">
+<svg class="logo" viewBox="0 0 100 100" aria-label="Amar OT logo"><circle cx="50" cy="50" r="43" fill="none" stroke="#fff" stroke-width="8"/><path d="M50 18v8M50 74v8M18 50h8M74 50h8" stroke="#9ce1ff" stroke-width="5" stroke-linecap="round"/><path d="M50 50L72 34" stroke="#9ce1ff" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="7" fill="#fff"/><path d="M16 77Q50 98 84 77" fill="none" stroke="#54c4ff" stroke-width="7" stroke-linecap="round"/></svg>
+<div><div class="brand"><span>Amar</span> <span class="ot">OT</span></div><div class="tag">কাজের হিসাব সহজ, প্রতিদিনের সঙ্গী</div></div>
+<div class="topright"><select id="language" aria-label="ভাষা"><option value="bn">বাংলা</option><option value="en">English</option></select></div>
+</header>
+<section class="hero">
+<div class="hello" id="greeting">স্বাগতম!</div>
+<div class="sub" id="todayLine"></div>
+<div class="stats">
+<div class="stat"><div class="k">এই মাসের হাজিরা</div><div class="v" id="sPresent">০</div><small>দিন</small></div>
+<div class="stat"><div class="k">এই মাসের OT</div><div class="v" id="sOT">০ ঘ.</div><small>ঘণ্টা ও মিনিট</small></div>
+<div class="stat"><div class="k">মোট আনুমানিক আয়</div><div class="v" id="sIncome">৳০</div><small>সেটিংস অনুযায়ী</small></div>
+<div class="stat"><div class="k">বেতন পেতে বাকি</div><div class="v" id="sSalary">—</div><small id="salaryDateText">বেতন তারিখ সেট করুন</small></div>
+</div>
+<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>মাসিক আয়ের লক্ষ্য</b><b id="targetPercent">০%</b></div><div class="progress"><i id="targetBar"></i></div><div class="small" id="targetText">লক্ষ্য সেটিংসে লিখুন</div></div>
+</section>
+<nav class="nav" id="nav">
+<button class="active" data-tab="home">🏠 হোম</button><button data-tab="calendar">🗓️ ক্যালেন্ডার</button><button data-tab="entry">✍️ দৈনিক এন্ট্রি</button><button data-tab="salary">৳ বেতন ও বিল</button><button data-tab="history">📚 ইতিহাস</button><button data-tab="settings">⚙️ সেটিংস</button><button data-tab="about">ℹ️ পরিচিতি</button>
+</nav>
+<main>
+<section id="home" class="panel active">
+<div class="section-title">আপনার কাজের সারসংক্ষেপ</div>
+<div class="grid">
+<div class="card"><h3>📌 দ্রুত কাজ</h3><div class="btnrow"><button class="btn" data-goto="entry">আজকের হিসাব লিখুন</button><button class="btn secondary" data-goto="calendar">ছুটি নির্বাচন</button></div></div>
+<div class="card"><h3>📊 এই মাসের হিসাব</h3><div id="homeSummary" class="muted">এখনো কোনো হিসাব যোগ করা হয়নি।</div></div>
+</div>
+<div class="card" style="margin-top:12px"><h3>💡 ব্যবহার করার সহজ নিয়ম</h3><p class="muted">প্রথমে সেটিংসে আপনার বেতন, OT রেট, সাপ্তাহিক ছুটি ও বেতন পাওয়ার তারিখ লিখুন। তারপর ক্যালেন্ডার বা দৈনিক এন্ট্রি থেকে প্রতিদিনের তথ্য যোগ করুন। হিসাব নিজে আপডেট হবে।</p></div>
+</section>
+<section id="calendar" class="panel">
+<div class="section-title">🗓️ মাসের ক্যালেন্ডার ও ছুটি</div>
+<div class="card">
+<div class="monthline"><button id="prevMonth">‹ আগের</button><b id="monthLabel"></b><button id="nextMonth">পরের ›</button></div>
+<div class="days" id="calendarGrid"></div>
+<p class="small">একটি তারিখে চাপ দিন—হাজিরা, ছুটি বা OT লিখতে পারবেন।</p>
+</div>
+<div class="card" style="margin-top:12px"><h3 id="selectedDateTitle">তারিখ নির্বাচন করুন</h3>
+<div class="formgrid">
+<div class="field"><label>দিনের অবস্থা</label><select id="calStatus"><option value="present">হাজিরা</option><option value="absent">অনুপস্থিত</option><option value="weekly">সাপ্তাহিক ছুটি</option><option value="general">সাধারণ ছুটি</option><option value="govt">সরকারি ছুটি</option><option value="sick">অসুস্থতার ছুটি</option><option value="other">অন্যান্য ছুটি</option></select></div>
+<div class="field"><label>ছুটির নাম / কারণ</label><input id="calReason" placeholder="যেমন: ঈদের ছুটি"></div>
+<div class="field"><label>OT ঘণ্টা</label><input id="calHours" type="number" min="0" step="1" placeholder="০"></div>
+<div class="field"><label>OT মিনিট</label><select id="calMinutes"><option>0</option><option>15</option><option>30</option><option>45</option></select></div>
+<div class="field"><label>টিফিন বিল (টাকা)</label><input id="calTiffin" type="number" min="0" placeholder="০"></div>
+<div class="field"><label>নাইট বিল (টাকা)</label><input id="calNight" type="number" min="0" placeholder="০"></div>
+<div class="field"><label>অতিরিক্ত নোট</label><input id="calNote" placeholder="কিছু লিখতে চাইলে"></div>
+</div>
+<div class="btnrow"><button class="btn" id="saveCalendar">এই দিনের হিসাব সেভ করুন</button><button class="btn danger" id="deleteCalendar">এই দিনের তথ্য মুছুন</button></div>
+</div>
+</section>
+<section id="entry" class="panel">
+<div class="section-title">✍️ দৈনিক হাজিরা ও OT লিখুন</div>
+<div class="card"><div class="formgrid">
+<div class="field"><label>তারিখ</label><input id="entryDate" type="date"><small class="small" id="entryWeekday">বার: —</small></div>
+<div class="field"><label>হাজিরা / ছুটির অবস্থা</label><select id="entryStatus"><option value="present">হাজিরা</option><option value="absent">অনুপস্থিত</option><option value="weekly">সাপ্তাহিক ছুটি</option><option value="general">সাধারণ ছুটি</option><option value="govt">সরকারি ছুটি</option><option value="sick">অসুস্থতার ছুটি</option><option value="other">অন্যান্য ছুটি</option></select></div>
+<div class="field"><label>ছুটির নাম / কারণ</label><input id="entryReason" placeholder="প্রযোজ্য হলে লিখুন"></div>
+<div class="field"><label>OT ঘণ্টা</label><input id="entryHours" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>OT মিনিট</label><select id="entryMinutes"><option>0</option><option>15</option><option>30</option><option>45</option></select></div>
+<div class="field"><label>টিফিন বিল (টাকা)</label><input id="entryTiffin" type="number" min="0" value="0"></div>
+<div class="field"><label>নাইট বিল (টাকা)</label><input id="entryNight" type="number" min="0" value="0"></div>
+<div class="field"><label>বোনাস / ইনসেনটিভ (টাকা)</label><input id="entryBonus" type="number" min="0" value="0"></div>
+<div class="field"><label>অন্যান্য আয় (টাকা)</label><input id="entryOther" type="number" min="0" value="0"></div>
+<div class="field"><label>অগ্রিম / কর্তন (টাকা)</label><input id="entryDeduct" type="number" min="0" value="0"></div>
+<div class="field"><label>নোট</label><input id="entryNote" placeholder="প্রয়োজন হলে লিখুন"></div>
+</div><div class="btnrow"><button class="btn" id="saveEntry">হিসাব সেভ করুন</button><button class="btn secondary" id="clearEntry">ফর্ম পরিষ্কার</button></div></div>
+</section>
+<section id="salary" class="panel">
+<div class="section-title">৳ বেতন, বিল ও আয়</div>
+<div class="grid">
+<div class="card"><h3>এই মাসের হিসাব</h3><div id="salaryBreakdown" class="muted"></div><div class="btnrow"><button class="btn secondary" id="printReport">রিপোর্ট প্রিন্ট / PDF</button></div></div>
+<div class="card"><h3>হিসাবের নিয়ম</h3><p class="muted">হাজিরার বেতন = বেসিক বেতন ÷ মাসের হিসাবের দিন × বেতনযোগ্য দিন। OT = মোট OT ঘণ্টা × OT ঘণ্টাপ্রতি রেট। সেটিংসে আপনার প্রতিষ্ঠানের নিয়ম অনুযায়ী দিন ও রেট ঠিক করুন।</p></div>
+</div>
+</section>
+<section id="history" class="panel">
+<div class="section-title">📚 মাসিক ইতিহাস</div>
+<div class="card"><div class="formgrid"><div class="field"><label>মাস নির্বাচন</label><input id="historyMonth" type="month"></div><div class="field"><label>রেকর্ড খুঁজুন</label><input id="historySearch" placeholder="তারিখ বা ছুটির নাম"></div></div><div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>তারিখ</th><th>বার</th><th>অবস্থা</th><th>OT</th><th>বিল/আয়</th><th>কাজ</th></tr></thead><tbody id="historyRows"></tbody></table></div></div>
+</section>
+<section id="settings" class="panel">
+<div class="section-title">⚙️ নিজের তথ্য ও হিসাবের সেটিংস</div>
+<div class="card"><h3>আপনার বেতন ও লক্ষ্য</h3><div class="formgrid">
+<div class="field"><label>আপনার নাম</label><input id="workerName" placeholder="আপনার নাম"></div>
+<div class="field"><label>মাসিক বেসিক বেতন (টাকা)</label><input id="basicSalary" type="number" min="0" placeholder="যেমন 12000"></div>
+<div class="field"><label>OT প্রতি ঘণ্টার রেট (টাকা)</label><input id="otRate" type="number" min="0" placeholder="যেমন ৮০"></div>
+<div class="field"><label>মাসের বেতনযোগ্য দিন</label><input id="payDays" type="number" min="1" max="31" placeholder="২৬"></div>
+<div class="field"><label>মাসিক আয়ের লক্ষ্য (টাকা)</label><input id="targetIncome" type="number" min="0" placeholder="যেমন ২০০০০"></div>
+<div class="field"><label>প্রতি মাসে বেতন পাওয়ার তারিখ</label><input id="salaryDay" type="number" min="1" max="31" placeholder="যেমন ৭"></div>
+<div class="field"><label>সাপ্তাহিক ছুটির দিন</label><select id="weeklyDay"><option value="5">শুক্রবার</option><option value="0">রবিবার</option><option value="1">সোমবার</option><option value="2">মঙ্গলবার</option><option value="3">বুধবার</option><option value="4">বৃহস্পতিবার</option><option value="6">শনিবার</option><option value="-1">নির্দিষ্ট সাপ্তাহিক ছুটি নেই</option></select></div>
+<div class="field"><label>টিফিন বিল ডিফল্ট (টাকা)</label><input id="defaultTiffin" type="number" min="0" placeholder="০"></div>
+<div class="field"><label>নাইট বিল ডিফল্ট (টাকা)</label><input id="defaultNight" type="number" min="0" placeholder="০"></div>
+<div class="field"><label>মাসের বেতন হিসাবের দিন</label><select id="monthBasis"><option value="calendar">মাসের মোট দিন (২৮–৩১)</option><option value="fixed">নির্ধারিত বেতনযোগ্য দিন</option></select></div>
+</div><div class="btnrow"><button class="btn" id="saveSettings">সেটিংস সেভ করুন</button></div></div>
+<div class="card" style="margin-top:12px"><h3>অপশন চালু / বন্ধ</h3><div id="toggles"></div><p class="small">যে বিল বা সুবিধা আপনার দরকার নেই, সেটি বন্ধ রাখতে পারবেন।</p></div>
+<div class="card" style="margin-top:12px"><h3>ডেটা নিরাপত্তা ও ব্যাকআপ</h3><p class="muted">আপনার হিসাব এই ফোনের ব্রাউজারে থাকে। ফোন বদলালে বা অ্যাপ মুছলে আগে ব্যাকআপ ফাইল নামিয়ে রাখুন।</p><div class="btnrow"><button class="btn" id="exportData">ব্যাকআপ ডাউনলোড</button><label class="btn secondary" for="importFile">ব্যাকআপ ফিরিয়ে আনুন</label><input id="importFile" class="hidden" type="file" accept="application/json"><button class="btn danger" id="resetData">সব তথ্য মুছুন</button></div></div>
+</section>
+<section id="about" class="panel">
+<div class="section-title">ℹ️ Amar OT সম্পর্কে</div>
+<div class="card aboutbox">
+<div id="aboutPhotoArea"><div class="aboutplaceholder">👤</div></div>
+<h2 style="margin:12px 0 2px">Kobir Ahomed</h2><div style="color:#1769d2;font-weight:800">Founder &amp; Developer</div>
+<p class="muted" style="line-height:1.9;text-align:left"><b>Amar OT — আপনার কাজ, হাজিরা ও বেতনের ব্যক্তিগত সহকারী।</b><br>Amar OT তৈরি করা হয়েছে গার্মেন্টসসহ বিভিন্ন প্রতিষ্ঠানে কর্মরত মানুষের প্রতিদিনের হাজিরা, ছুটি, ওভারটাইম এবং আয়-ব্যয়ের হিসাব সহজ, পরিষ্কার ও গোছানোভাবে রাখার জন্য।<br><br>এই অ্যাপে ব্যবহারকারী নিজের বেসিক বেতন, OT ঘণ্টাপ্রতি রেট, সাপ্তাহিক ছুটির দিন, বেতন পাওয়ার তারিখ, মাসিক আয়ের লক্ষ্য, টিফিন বিল, নাইট বিল, বোনাস, অন্যান্য আয় এবং অগ্রিম/কর্তনের পরিমাণ নিজে নির্ধারণ করতে পারবেন। ক্যালেন্ডারে যেকোনো তারিখে হাজিরা, অনুপস্থিতি, সাপ্তাহিক ছুটি, সাধারণ ছুটি, সরকারি ছুটি, অসুস্থতার ছুটি অথবা নিজের লেখা অন্য ছুটির ধরন যোগ করা যাবে।<br><br>দৈনিক তথ্য যোগ করলে মাসিক হাজিরা, OT সময়, বিল, আনুমানিক বেতন, মোট আয় এবং লক্ষ্যের অগ্রগতি স্বয়ংক্রিয়ভাবে হিসাব হবে। আগের মাসের রেকর্ড দেখা, রিপোর্ট প্রিন্ট/PDF করা এবং JSON ব্যাকআপ নিয়ে পরে ফিরিয়ে আনার সুবিধাও রয়েছে।<br><br><b>কারা ব্যবহার করতে পারবেন?</b> গার্মেন্টস কর্মী, কারখানার কর্মী, ওভারটাইম করেন এমন চাকরিজীবী এবং নিজের হাজিরা ও বেতনের হিসাব রাখতে চান—এমন যে কেউ। অ্যাপটি ব্যক্তিগতভাবে নিজের ফোনে ব্যবহারের জন্য; তথ্য এই ডিভাইসের স্টোরেজে থাকে।</p>
+<div class="notice" style="text-align:left">আপনার ব্যক্তিগত ছবি শুধু এই About সেকশনেই দেখানো হবে। Home Screen, অ্যাপের লোগো ও চালু হওয়ার স্ক্রিনে আপনার ছবি ব্যবহার করা হবে না। নিচের বোতামে চাপ দিয়ে ফোন থেকে নিজের ছবি নির্বাচন করুন।</div>
+<div class="btnrow" style="justify-content:center"><label class="btn secondary" for="aboutPhoto">About-এর ছবি নির্বাচন করুন</label><input id="aboutPhoto" class="hidden" type="file" accept="image/*"><button class="btn danger" id="removePhoto">ছবি সরান</button></div>
+<p class="small">Smart Worker • Smart Life</p>
+</div>
+</section>
+</main>
+<div class="footer">Amar OT • আপনার হিসাব, আপনার ফোনে • সম্পূর্ণ ফ্রি ব্যবহারের জন্য তৈরি</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='amarOT.personal.v1';
+const weekdaysBn=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+const weekdaysEn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const monthsBn=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const monthsEn=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const bnDigits=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[+d]);
+const enNum=n=>Number(n||0).toLocaleString('en-US');
+const todayISO=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let state={records:{},settings:{workerName:'',basicSalary:0,otRate:0,payDays:26,targetIncome:0,salaryDay:7,weeklyDay:5,defaultTiffin:0,defaultNight:0,monthBasis:'calendar'},toggles:{tiffin:true,night:true,bonus:true,other:true,deduction:true},language:'bn',aboutPhoto:''};
+try{let old=JSON.parse(localStorage.getItem(KEY)||'null');if(old)state={...state,...old,settings:{...state.settings,...old.settings},toggles:{...state.toggles,...old.toggles}}}catch(e){}
+let viewDate=new Date(), selectedDate=todayISO();
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+const bn=()=>state.language==='bn';
+const money=n=>'৳'+enNum(Math.round(Number(n)||0));
+const dayName=date=>{let d=new Date(date+'T12:00:00');return (bn()?weekdaysBn:weekdaysEn)[d.getDay()]};
+const statusName=s=>({present:bn()?'হাজিরা':'Present',absent:bn()?'অনুপস্থিত':'Absent',weekly:bn()?'সাপ্তাহিক ছুটি':'Weekly off',general:bn()?'সাধারণ ছুটি':'General leave',govt:bn()?'সরকারি ছুটি':'Public holiday',sick:bn()?'অসুস্থতার ছুটি':'Sick leave',other:bn()?'অন্যান্য ছুটি':'Other leave'}[s]||s);
+function monthRecords(month){return Object.entries(state.records).filter(([d])=>d.startsWith(month)).sort((a,b)=>a[0].localeCompare(b[0]))}
+function calc(month){let rows=monthRecords(month).map(x=>x[1]);let present=rows.filter(r=>r.status==='present').length;let otM=rows.reduce((a,r)=>a+(+r.hours||0)*60+(+r.minutes||0),0);let tiffin=rows.reduce((a,r)=>a+(+r.tiffin||0),0);let night=rows.reduce((a,r)=>a+(+r.night||0),0);let bonus=rows.reduce((a,r)=>a+(+r.bonus||0),0);let other=rows.reduce((a,r)=>a+(+r.other||0),0);let deduct=rows.reduce((a,r)=>a+(+r.deduct||0),0);let days=new Date(+month.slice(0,4),+month.slice(5,7),0).getDate();let divisor=state.settings.monthBasis==='fixed'?(+state.settings.payDays||26):days;let wage=divisor?((+state.settings.basicSalary||0)/divisor)*present:0;let ot=(otM/60)*(+state.settings.otRate||0);let total=wage+ot+tiffin+night+bonus+other-deduct;return {present,otM,tiffin,night,bonus,other,deduct,wage,ot,total,days}}
+function currentMonth(){return todayISO().slice(0,7)}
+function renderHome(){let m=currentMonth(),c=calc(m),fmt=(c.otM/60).toFixed(2);$('sPresent').textContent=bn()?bnDigits(c.present):c.present;$('sOT').textContent=(bn()?bnDigits(fmt):fmt)+' '+(bn()?'ঘ.':'h');$('sIncome').textContent=money(c.total);let sd=+state.settings.salaryDay||0;if(sd){let now=new Date(),pay=new Date(now.getFullYear(),now.getMonth(),sd);if(pay<new Date(now.getFullYear(),now.getMonth(),now.getDate()))pay=new Date(now.getFullYear(),now.getMonth()+1,sd);let diff=Math.ceil((pay-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);$('sSalary').textContent=(bn()?bnDigits(diff):diff)+(bn()?' দিন':' days');$('salaryDateText').textContent=(bn()?'বেতন: ':'Salary: ')+pay.toLocaleDateString(bn()?'bn-BD':'en-GB')}else{$('sSalary').textContent='—';$('salaryDateText').textContent=bn()?'বেতন তারিখ সেট করুন':'Set salary date'}let target=+state.settings.targetIncome||0,pct=target?Math.max(0,Math.min(100,c.total/target*100)):0;$('targetPercent').textContent=(bn()?bnDigits(pct.toFixed(0)):pct.toFixed(0))+'%';$('targetBar').style.width=pct+'%';$('targetText').textContent=target?(money(c.total)+' / '+money(target)):(bn()?'সেটিংসে মাসিক লক্ষ্য লিখুন':'Set monthly target in Settings');$('homeSummary').innerHTML=`হাজিরা: <b>${c.present}</b> দিন<br>OT: <b>${(c.otM/60).toFixed(2)}</b> ঘণ্টা<br>আনুমানিক মোট: <b>${money(c.total)}</b>`;let d=new Date();$('todayLine').textContent=(bn()?monthsBn[d.getMonth()]+' '+bnDigits(d.getDate())+', '+bnDigits(d.getFullYear())+' • '+dayName(todayISO()):d.toDateString());$('greeting').textContent=(state.settings.workerName?((bn()?'স্বাগতম, ':'Welcome, ')+state.settings.workerName+'!'):(bn()?'স্বাগতম!':'Welcome!'))}
+function renderCalendar(){let y=viewDate.getFullYear(),m=viewDate.getMonth(),first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();$('monthLabel').textContent=(bn()?monthsBn[m]+' '+bnDigits(y):monthsEn[m]+' '+y);let heads=bn()?['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let h=heads.map(x=>`<div class="dayhead">${x}</div>`).join('');for(let i=0;i<first;i++)h+='<div class="day mutedday"></div>';for(let n=1;n<=last;n++){let iso=`${y}-${String(m+1).padStart(2,'0')}-${String(n).padStart(2,'0')}`,r=state.records[iso]||{},cls='day';if(iso===todayISO())cls+=' today';if(r.status==='present')cls+=' present';if(['weekly','general','govt','sick','other'].includes(r.status))cls+=' off';if(r.status==='absent')cls+=' absent';let mark=r.status?statusName(r.status):'';h+=`<button class="${cls}" data-date="${iso}"><span class="num">${bn()?bnDigits(n):n}</span><span class="mark">${mark}</span></button>`}$('calendarGrid').innerHTML=h;$('calendarGrid').querySelectorAll('[data-date]').forEach(b=>b.addEventListener('click',()=>loadCalendarDate(b.dataset.date)))}
+function loadCalendarDate(date){selectedDate=date;$('selectedDateTitle').textContent=(bn()?bnDigits(date):date)+' • '+dayName(date);let r=state.records[date]||{};$('calStatus').value=r.status||'present';$('calReason').value=r.reason||'';$('calHours').value=r.hours||0;$('calMinutes').value=r.minutes||0;$('calTiffin').value=r.tiffin||0;$('calNight').value=r.night||0;$('calNote').value=r.note||''}
+function saveCalendar(){state.records[selectedDate]={...(state.records[selectedDate]||{}),status:$('calStatus').value,reason:$('calReason').value,hours:+$('calHours').value||0,minutes:+$('calMinutes').value||0,tiffin:+$('calTiffin').value||0,night:+$('calNight').value||0,note:$('calNote').value};save();renderAll();loadCalendarDate(selectedDate)}
+function updateEntryWeekday(){let d=$('entryDate').value;$('entryWeekday').textContent=d?((bn()?'বার: ':'Day: ')+dayName(d)):(bn()?'বার: —':'Day: —')}
+function saveEntry(){let d=$('entryDate').value;if(!d){alert('তারিখ নির্বাচন করুন');return}state.records[d]={status:$('entryStatus').value,reason:$('entryReason').value,hours:+$('entryHours').value||0,minutes:+$('entryMinutes').value||0,tiffin:+$('entryTiffin').value||0,night:+$('entryNight').value||0,bonus:+$('entryBonus').value||0,other:+$('entryOther').value||0,deduct:+$('entryDeduct').value||0,note:$('entryNote').value};save();renderAll();alert('হিসাব সেভ হয়েছে')}
+function renderSalary(){let c=calc(currentMonth());$('salaryBreakdown').innerHTML=`বেসিক হাজিরা বেতন: <b>${money(c.wage)}</b><br>OT (${(c.otM/60).toFixed(2)} ঘণ্টা): <b>${money(c.ot)}</b><br>টিফিন বিল: <b>${money(c.tiffin)}</b><br>নাইট বিল: <b>${money(c.night)}</b><br>বোনাস: <b>${money(c.bonus)}</b><br>অন্যান্য আয়: <b>${money(c.other)}</b><br>কর্তন / অগ্রিম: <b style="color:#b42332">−${money(c.deduct)}</b><hr>মোট আনুমানিক প্রাপ্য: <b style="font-size:20px;color:#1769d2">${money(c.total)}</b>`}
+function renderHistory(){let m=$('historyMonth').value||currentMonth(),q=($('historySearch').value||'').toLowerCase(),rows=monthRecords(m).filter(([d,r])=>(d+' '+(r.reason||'')+' '+statusName(r.status)).toLowerCase().includes(q));$('historyRows').innerHTML=rows.length?rows.map(([d,r])=>`<tr><td>${d}</td><td>${dayName(d)}</td><td>${statusName(r.status)} ${r.reason||''}</td><td>${r.hours||0}ঘ ${r.minutes||0}মি</td><td>${money((+r.tiffin||0)+(+r.night||0)+(+r.bonus||0)+(+r.other||0))}</td><td><button class="btn secondary" data-edit="${d}">এডিট</button> <button class="btn danger" data-del="${d}">মুছুন</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">এই মাসে কোনো রেকর্ড নেই</td></tr>';$('historyRows').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{let d=b.dataset.edit;let r=state.records[d];$('entryDate').value=d;updateEntryWeekday();$('entryStatus').value=r.status||'present';$('entryReason').value=r.reason||'';$('entryHours').value=r.hours||0;$('entryMinutes').value=r.minutes||0;$('entryTiffin').value=r.tiffin||0;$('entryNight').value=r.night||0;$('entryBonus').value=r.bonus||0;$('entryOther').value=r.other||0;$('entryDeduct').value=r.deduct||0;$('entryNote').value=r.note||'';go('entry')});$('historyRows').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('এই দিনের রেকর্ড মুছবেন?')){delete state.records[b.dataset.del];save();renderAll()}})}
+function loadSettings(){for(let k of ['workerName','basicSalary','otRate','payDays','targetIncome','salaryDay','weeklyDay','defaultTiffin','defaultNight','monthBasis'])$(k).value=state.settings[k]??'';let names={tiffin:'টিফিন বিল',night:'নাইট বিল',bonus:'বোনাস',other:'অন্যান্য আয়',deduction:'অগ্রিম / কর্তন'};$('toggles').innerHTML=Object.entries(names).map(([k,n])=>`<div class="switchrow"><span>${n}</span><input class="switch" type="checkbox" data-toggle="${k}" ${state.toggles[k]?'checked':''}></div>`).join('');$('toggles').querySelectorAll('[data-toggle]').forEach(x=>x.onchange=()=>{state.toggles[x.dataset.toggle]=x.checked;save()})}
+function saveSettings(){for(let k of ['workerName','monthBasis'])state.settings[k]=$(k).value;for(let k of ['basicSalary','otRate','payDays','targetIncome','salaryDay','weeklyDay','defaultTiffin','defaultNight'])state.settings[k]=+$(k).value||0;save();renderAll();alert('সেটিংস সেভ হয়েছে')}
+function renderAll(){renderHome();renderCalendar();renderSalary();renderHistory();$('language').value=state.language}
+function go(tab){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='history')renderHistory();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.tab));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
+$('prevMonth').onclick=()=>{viewDate.setMonth(viewDate.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{viewDate.setMonth(viewDate.getMonth()+1);renderCalendar()};
+$('saveCalendar').onclick=saveCalendar;$('deleteCalendar').onclick=()=>{if(state.records[selectedDate]){delete state.records[selectedDate];save();renderAll();loadCalendarDate(selectedDate)}};
+$('saveEntry').onclick=saveEntry;$('clearEntry').onclick=()=>{['entryReason','entryNote'].forEach(k=>$(k).value='');['entryHours','entryMinutes','entryTiffin','entryNight','entryBonus','entryOther','entryDeduct'].forEach(k=>$(k).value=0);$('entryDate').value=todayISO();updateEntryWeekday();$('entryStatus').value='present'};
+$('saveSettings').onclick=saveSettings;$('historyMonth').value=currentMonth();$('historyMonth').onchange=renderHistory;$('historySearch').oninput=renderHistory;
+$('printReport').onclick=()=>window.print();
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Amar-OT-Backup-'+todayISO()+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let x=JSON.parse(rd.result);if(!x.records||!x.settings)throw 0;state={...state,...x,settings:{...state.settings,...x.settings}};save();loadSettings();renderAll();alert('ব্যাকআপ ফিরিয়ে আনা হয়েছে')}catch(err){alert('এই ব্যাকআপ ফাইলটি সঠিক নয়')}};rd.readAsText(f)};
+$('resetData').onclick=()=>{if(confirm('সতর্কতা: সব হিসাব মুছে যাবে। আগে ব্যাকআপ নিয়েছেন?')){state.records={};save();renderAll()}};
+$('aboutPhoto').onchange=e=>{let f=e.target.files[0];if(!f)return;if(f.size>4*1024*1024){alert('৪ MB-এর ছোট ছবি নির্বাচন করুন');return}let rd=new FileReader();rd.onload=()=>{state.aboutPhoto=rd.result;save();showPhoto()};rd.readAsDataURL(f)};
+function showPhoto(){if(state.aboutPhoto)$('aboutPhotoArea').innerHTML=`<img class="aboutphoto" src="${state.aboutPhoto}" alt="About photo">`;else $('aboutPhotoArea').innerHTML='<div class="aboutplaceholder">👤</div>'}
+$('removePhoto').onclick=()=>{state.aboutPhoto='';save();showPhoto()};
+$('language').onchange=e=>{state.language=e.target.value;save();renderAll();};
+$('entryDate').value=todayISO();$('entryDate').addEventListener('change',updateEntryWeekday);loadSettings();loadCalendarDate(selectedDate);showPhoto();renderAll();updateEntryWeekday();setTimeout(()=>$('splash').classList.add('hide'),1100);
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
